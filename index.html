@@ -133,12 +133,88 @@ font-size:1rem;
 }
 
 }
+/* 🎈 Floating Balloons */
 
+.balloons {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -120px;
+    width: 55px;
+    height: 70px;
+    border-radius: 50%;
+    animation: floatBalloon linear infinite;
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 70px;
+    background: #6e0e7f;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid currentColor;
+}
+
+@keyframes floatBalloon {
+    0% {
+        transform: translateY(0) rotate(-5deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-50vh) rotate(5deg);
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(-5deg);
+        opacity: 0;
+    }
+}
 </style>
 
 </head>
 
 <body>
+    <div class="balloons">
+
+    <div class="balloon" style="left:5%; background:#6e0e7f; color:#6e0e7f; animation-duration:19s;"></div>
+
+    <div class="balloon" style="left:20%; background:#6e0e7f; color:#6e0e7f; animation-duration:18s; animation-delay:2s;"></div>
+
+    <div class="balloon" style="left:38%; background:#6e0e7f; color:#6e0e7f; animation-duration:20s; animation-delay:4s;"></div>
+
+    <div class="balloon" style="left:55%; background:#6e0e7f; color:#6e0e7f; animation-duration:21s; animation-delay:1s;"></div>
+
+    <div class="balloon" style="left:72%; background:#6e0e7f; color:#6e0e7f; animation-duration:17s; animation-delay:3s;"></div>
+
+    <div class="balloon" style="left:81%; background:#6e0e7f; color:#6e0e7f; animation-duration:15s; animation-delay:5s;"></div>
+
+    <div class="balloon" style="left:90%; background:#6e0e7f; color:#6e0e7f; animation-duration:19s; animation-delay:5s;"></div>
+
+</div>
 
 <div class="container">
 
@@ -230,7 +306,8 @@ choices:[
 },
 q3:{
 title:"🔒 QUESTION 3",
-text:`DO U LIKE IT??.`,
+text:`DO U LIKE IT till noww??   
+Wanna to Continue!?`,
 choices:[
 ["EEE?","wrong3"],
 ["NO","wrong3"],
@@ -241,14 +318,338 @@ choices:[
 
 wrong3:{
 title:"❌ ACCESS DENIED",
-text:`lusi,hahahaaa.`,
+text:`OH OH Abiii,hahahaaa(evil smile).`,
 choices:[
 ["Try Again","q3"]
 ]
 },
-
 q4:{
-title:"🔒 FINAL QUESTION",
+title:"🔒 QUESTION 4",
+text:`What's our longest call record?`,
+choices:[
+["1 hr","wrong4"],
+["2 hr","q5"],
+["1.5 hr","wrong4"],
+["2.5 hr","wrong4"],
+]
+},
+
+wrong4:{
+title:"❌ ACCESS DENIED",
+text:`Chaiiiiiiiii !!`,
+choices:[
+["Try Again","q4"]
+]
+},
+q5:{
+title:"🔒 QUESTION 5",
+text:`What's our most embarrassing memory together?`,
+choices:[
+["Texted the wrong person","wrong5"],
+["Got caught laughing in class","wrong5"],
+["Fell in public","wrong5"],
+["Trip gone wrong","q6"],
+]
+},
+
+wrong5:{
+title:"❌ ACCESS DENIED",
+text:`may be, not embarrasingg but not so much fun!`,
+choices:[
+["Try Again","q5"]
+]
+},
+q6:{
+title:"🔒 QUESTION 6",
+text:`Best travel that we've taken?`,
+choices:[
+["college trip","wrong6"],
+["Ride of short distance","q7"],
+["Random day out","wrong6"],
+["We haven't gone yet","wrong6"],
+]
+},
+
+wrong6:{
+title:"❌ ACCESS DENIED",
+text:`Think about,Travellingg`,
+choices:[
+["Try Again","q6"]
+]
+},
+q7:{
+title:"🔒 QUESTION 7",
+text:`What's the dumbest thing we've done together?`,
+choices:[
+["Visiting all food places in clg and eat less","q8"],
+["Pranked someone","wrong7"],
+["Made a cringe video","wrong7"],
+["All of the above","wrong7"],
+]
+},
+
+wrong7:{
+title:"❌ ACCESS DENIED",
+text:`Particular one !! `,
+choices:[
+["Try Again","q7"]
+]
+},
+q8:{
+title:"🔒 QUESTION 8",
+text:`Pick my superpower that useful for US`,
+choices:[
+["Mind reading","wrong8"],
+["Never getting tired ","wrong8"],
+["Teleportation","q9"],
+["Unlimited battery","wrong8"],
+]
+},
+
+wrong8:{
+title:"❌ ACCESS DENIED",
+text:`think Funnyy and dramatic!`,
+choices:[
+["Try Again","q8"]
+]
+},
+q9:{
+title:"🔒 QUESTION 9",
+text:`What cheers me up instantly?`,
+choices:[
+["Memes","wrong9"],
+["Food ","wrong9"],
+["Your talkative side and call","q10"],
+["Music","wrong9"],
+]
+},
+
+wrong9:{
+title:"❌ ACCESS DENIED",
+text:`yes true, but most spl??`,
+choices:[
+["Try Again","q9"]
+]
+},
+q10:{
+title:"🔒 QUESTION 10",
+text:` When do you think I'm lying?`,
+choices:[
+["When I say ,leave r give me some time","wrong10"],
+["When I say ,I'm not hungry","wrong10"],
+["When I say ,I'm alright and normal","q11"],
+[" Always","wrong10"],
+]
+},
+
+wrong10:{
+title:"❌ ACCESS DENIED",
+text:`I won't lieeee(haha)`,
+choices:[
+["Try Again","q10"]
+]
+},
+q11:{
+title:"🔒 QUESTION 11",
+text:`My caffeine drink of choice?`,
+choices:[
+["Coffee","wrong11"],
+["Cold coffee","wrong11"],
+["Tea","q12"],
+["Don't drink caffeine","wrong11"],
+]
+},
+
+wrong11:{
+title:"❌ ACCESS DENIED",
+text:`u dont evn know thissss??????`,
+choices:[
+["Try Again","q11"]
+]
+},
+q12:{
+title:"🔒 QUESTION 12",
+text:`Myy Ideal weekend plan?`,
+choices:[
+["Hangout","wrong12"],
+["Movie + food","wrong12"],
+["Study/work","wrong12"],
+["Sleep all day","q13"],
+]
+},
+
+wrong12:{
+title:"❌ ACCESS DENIED",
+text:`That's not ME...`,
+choices:[
+["Try Again","q12"]
+]
+},
+q13:{
+title:"🔒 QUESTION 13",
+text:` What's in my phone gallery the most?`,
+choices:[
+["Screenshots","wrong13"],
+["Selfies","wrong13"],
+["Fam pics","q14"],
+["Food pics","wrong13"],
+]
+},
+
+wrong13:{
+title:"❌ ACCESS DENIED",
+text:`That's common question..`,
+choices:[
+["Try Again","q13"]
+]
+},
+q14:{
+title:"🔒 QUESTION 14",
+text:`Texting or Calling?`,
+choices:[
+["Texting","wrong14"],
+["Voice note","wrong14"],
+["Calling","q15"],
+["Don't do anything","wrong14"],
+]
+},
+
+wrong14:{
+title:"❌ ACCESS DENIED",
+text:`Thinkkk wise, Between only the two options??`,
+choices:[
+["Try Again","q14"]
+]
+},
+q15:{
+title:"🔒 QUESTION 15",
+text:`Sweet or Spicy?`,
+choices:[
+["Sweet","wrong15"],
+["Spicy","wrong15"],
+["Sweet + Spicy","q16"],
+["Salty","wrong15"],
+]
+},
+
+wrong15:{
+title:"❌ ACCESS DENIED",
+text:`Close ,but both options??`,
+choices:[
+["Try Again","q15"]
+]
+},
+q16:{
+title:"🔒 QUESTION 16",
+text:`What would I do if you were sad??`,
+choices:[
+["Order food","wrong16"],
+["Silent","q17"],
+["Send memes","wrong16"],
+["Talk for hours","wrong16"],
+]
+},
+
+wrong16:{
+title:"❌ ACCESS DENIED",
+text:`i'm okayyy??`,
+choices:[
+["Try Again","q16"]
+]
+},
+q17:{
+title:"🔒 QUESTION 17",
+text:`One word to describe me?`,
+choices:[
+["Crazy","wrong17"],
+["Loyal","q18"],
+["Annoying","wrong17"],
+["Smart ","wrong17"],
+]
+},
+
+wrong17:{
+title:"❌ ACCESS DENIED",
+text:`According to mee,, i will be ...??`,
+choices:[
+["Try Again","q17"]
+]
+},
+q18:{
+title:"🔒 QUESTION 18",
+text:`Rate our friendship /10?`,
+choices:[
+["100/10","q19"],
+["10/10","wrong18"],
+["0/10","wrong18"],
+["Okayyy","wrong18"],
+]
+},
+
+wrong18:{
+title:"❌ ACCESS DENIED",
+text:`May be a good one?`,
+choices:[
+["Try Again","q18"]
+]
+},
+q19:{
+title:"🔒 QUESTION 19",
+text:`What's my energy level at 8am?`,
+choices:[
+["10%","q20"],
+["50%","wrong19"],
+["100%","wrong19"],
+["dead","wrong19"],
+]
+},
+
+wrong19:{
+title:"❌ ACCESS DENIED",
+text:`Energy just to walk!`,
+choices:[
+["Try Again","q19"]
+]
+},
+q20:{
+title:"🔒 QUESTION 20",
+text:`What’s my weirdest habit?`,
+choices:[
+["Collecting random stuff","wrong20"],
+["Replaying convos in my head","wrong20"],
+["Not Allowing my pics to store","q21"],
+["All of the Above","wrong20"],
+]
+},
+
+wrong20:{
+title:"❌ ACCESS DENIED",
+text:`May be recent incident??`,
+choices:[
+["Try Again","q20"]
+]
+},
+q21:{
+title:"🔒 QUESTION 21",
+text:`What’s something I’m secretly good at??`,
+choices:[
+["Remembering random facts","wrong21"],
+[" Lying convincingly","wrong21"],
+["Cooking","wrong21"],
+["Giving advice","q22"],
+]
+},
+
+wrong21:{
+title:"❌ ACCESS DENIED",
+text:`Really??OKayy any other??`,
+choices:[
+["Try Again","q21"]
+]
+},
+
+q22:{
+title:"🔒 FINALLYYY",
 text:`Awesome!,its here!.`,
 choices:[
 ["Unlock Birthday","final"]
