@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Fredoka',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:#e8f5e9;
+background-image:
+radial-gradient(#6e0e7f 14%,transparent 15%),
+radial-gradient(#6e0e7f 14%,transparent 15%);
+background-size:32px 32px;
+background-position:0 0,16px 16px;
+overflow:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background:
+radial-gradient(circle at 20% 20%,rgba(255,255,255,.35),transparent 35%),
+radial-gradient(circle at 80% 70%,rgba(255,255,255,.35),transparent 35%);
+animation:moveBG 10s infinite alternate ease-in-out;
+}
+
+.container{
+width:100%;
+max-width:760px;
+z-index:2;
+}
+
+.card{
+background:rgba(255,255,255,.92);
+padding:40px;
+border-radius:25px;
+box-shadow:0 12px 35px rgba(0,0,0,.08);
+animation:fade .8s;
+}
+
+h1{
+text-align:center;
+color:#76216c;
+margin-bottom:20px;
+font-size:2rem;
+}
+
+#story{
+color:rgb(14, 14, 16);
+line-height:1.8;
+font-size:1.05rem;
+text-align:center;
+margin-bottom:35px;
+white-space:pre-line;
+}
+
+.buttons{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+button{
+padding:15px;
+font-size:16px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+background:#6e0e7f;
+border:2px solid #eae4e8;
+color:#eae4e8;
+transition:.25s;
+font-weight:600;
+}
+
+button:hover{
+background:#aa6ca2;
+color:#6e0e7f;
+transform:scale(1.04);
+box-shadow:0 8px 18px rgba(255,93,143,.3);
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(25px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes moveBG{
+from{
+transform:translateY(0px);
+}
+to{
+transform:translateY(-30px);
+}
+}
+
+@media(max-width:600px){
+
+.card{
+padding:25px;
+}
+
+h1{
+font-size:1.6rem;
+}
+
+#story{
+font-size:1rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card" id="card">
+
+<h1 id="title"></h1>
+
+<div id="story"></div>
+
+<div class="buttons" id="buttons"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const title=document.getElementById("title");
+const story=document.getElementById("story");
+const buttons=document.getElementById("buttons");
+
+const pages={
+
+start:{
+title:"🎂 SECURITY CHECKPOINT 🎂",
+text:`HELLO WELCOME TO BIRTHDAY UNLOCK,
+ALL THE BEST FOR UR TEST, 
+REWARDS WAITINGGG.`,
+choices:[
+["Yes, let's do this!","q1"],
+["No, I want my lawyer.","lawyer"]
+]
+},
+
+lawyer:{
+title:"⚖️ LAWYER PATH",
+text:`Chai,Chai..
+Why u selected this? 
+So u need a lawyer,thats ok... 
+Lawyer Thanu was on leave., Send a request msg to take ur case,
+If not go back to testtt,eee .`,
+choices:[
+["Back","start"]
+]
+},
+
+q1:{
+title:"🔒 QUESTION 1",
+text:`BASIC,START FROM EASIER,,
+Wht was the best and fav word,I used to call u??
+(Think Think Twice,Before Answering!)`,
+choices:[
+["Abhi","wrong1"],
+["HEY","wrong1"],
+["Broo","q2"],
+["DRAMA QUEEN","wrong1"],
+]
+},
+
+wrong1:{
+title:"❌ ACCESS DENIED",
+text:`OHH NOOOOOOOOOO! 
+How dare to answer wrong! Retry!!!`,
+choices:[
+["Try Again","q1"]
+]
+},
+
+q2:{
+title:"🔒 QUESTION 2",
+text:`Ryth! WELL DONE!
+CONFORMATION QUESTION !?
+So,Will u be there forever? .`,
+choices:[
+["NO","wrong2"],
+["YES","q3"],
+["MAY BE","wrong2"],
+["NOT","wrong2"],
+]
+},
+
+wrong2:{
+title:"❌ ACCESS DENIED",
+text:`lusi, U r not allowed to break it! GO BACK AGAIN! 
+If not death conform dii, HAHAHAAAAAA.`,
+choices:[
+["Try Again","q2"]
+]
+},
+q3:{
+title:"🔒 QUESTION 3",
+text:`DO U LIKE IT??.`,
+choices:[
+["EEE?","wrong3"],
+["NO","wrong3"],
+["YES","q4"],
+["MAY BE","wrong3"],
+]
+},
+
+wrong3:{
+title:"❌ ACCESS DENIED",
+text:`lusi,hahahaaa.`,
+choices:[
+["Try Again","q3"]
+]
+},
+
+q4:{
+title:"🔒 FINAL QUESTION",
+text:`Awesome!,its here!.`,
+choices:[
+["Unlock Birthday","final"]
+]
+},
+
+final:{
+title:"🎉 ACCESS GRANTED 🎉",
+text:`Happy Birthday!
+Broooooooooo!!!.
+Hope all ur dreams come true! Forever my support and wishes will be there with u!.
+Enjoy ur day!
+Alllwayss bee Happier daa!
+
+❤️🎂🎉`,
+choices:[
+["Restart","start"]
+]
+}
+
+};
+
+function load(page){
+
+const p=pages[page];
+
+title.innerHTML=p.title;
+story.innerHTML=p.text.replace(/\n/g,"<br>");
+
+buttons.innerHTML="";
+
+document.getElementById("card").style.animation="none";
+void document.getElementById("card").offsetWidth;
+document.getElementById("card").style.animation="fade .6s";
+
+p.choices.forEach(c=>{
+
+const btn=document.createElement("button");
+
+btn.innerText=c[0];
+
+btn.onclick=()=>load(c[1]);
+
+buttons.appendChild(btn);
+
+});
+
+}
+
+load("start");
+
+</script>
+
+</body>
+</html>
